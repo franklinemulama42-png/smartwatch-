@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frankline Smartwatch</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.watch {
+    width: 340px;
+    max-width: 100%;
+    background: #202c40;
+    border: 8px solid #39465c;
+    border-radius: 45px;
+    padding: 25px 20px;
+    box-shadow: 0 15px 50px #0008;
+    text-align: center;
+}
+
+.brand {
+    color: #54e8bb;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+.time {
+    font-size: 48px;
+    font-weight: bold;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+.date {
+    color: #aebbd0;
+    margin: 8px 0 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat {
+    background: #2d3a50;
+    border-radius: 18px;
+    padding: 17px 8px;
+}
+
+.stat h3 {
+    margin: 0 0 12px;
+    color: #54e8bb;
+    font-size: 13px;
+}
+
+.stat p {
+    font-size: 23px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 8px;
+    background: #54e8bb;
+    color: #10202b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #36cfa1;
+}
+
+.extra {
+    margin-top: 18px;
+    background: #2d3a50;
+    padding: 15px;
+    border-radius: 16px;
+}
+
+.extra input {
+    padding: 9px;
+    border-radius: 8px;
+    border: none;
+    margin: 8px 0;
+}
+
+#stopwatch {
+    font-size: 25px;
+    margin: 10px;
+}
+
+#alarmStatus {
+    color: #54e8bb;
+    font-size: 13px;
+}
+
+.footer {
+    color: #8492a8;
+    font-size: 11px;
+    margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="watch">
+
+    <div class="brand">FRANKLINE WATCH</div>
+
+    <div class="time" id="time">00:00:00</div>
+    <div class="date" id="date">Loading date...</div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>❤️ HEART RATE</h3>
+            <p id="heart">72 BPM</p>
+        </div>
+
+        <div class="stat">
+            <h3>👣 STEPS</h3>
+            <p id="steps">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>🔋 BATTERY</h3>
+            <p id="battery">100%</p>
+        </div>
+
+        <div class="stat">
+            <h3>🌡️ STATUS</h3>
+            <p>READY</p>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button onclick="addStep()">+ ADD STEP</button>
+        <button onclick="showHeart()">CHECK HEART</button>
+    </div>
+
+    <div class="extra">
+        <h3>⏱️ STOPWATCH</h3>
+        <div id="stopwatch">00:00:00</div>
+
+        <div class="buttons">
+            <button onclick="startWatch()">START</button>
+            <button onclick="pauseWatch()">PAUSE</button>
+            <button onclick="resetWatch()">RESET</button>
+        </div>
+    </div>
+
+    <div class="extra">
+        <h3>⏰ SET ALARM</h3>
+        <input type="time" id="alarmTime">
+        <br>
+        <button onclick="setAlarm()">SET ALARM</button>
+        <p id="alarmStatus">No alarm set</p>
+    </div>
+
+    <div class="footer">
+        FRANKLINE SMARTWATCH © 2026
+        <br>Digital Watch Project
+    </div>
+
+</div>
+
+<script>
+
+// LIVE CLOCK
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("time").textContent =
+        now.toLocaleTimeString();
+
+    document.getElementById("date").textContent =
+        now.toDateString();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// STEP COUNTER
+let steps = 0;
+
+function addStep() {
+    steps++;
+    document.getElementById("steps").textContent = steps;
+}
+
+
+// SIMULATED HEART RATE
+function showHeart() {
+    const heart = Math.floor(Math.random() * 21) + 65;
+
+    document.getElementById("heart").textContent =
+        heart + " BPM";
+}
+
+
+// BATTERY DISPLAY (SIMULATED)
+document.getElementById("battery").textContent = "100%";
+
+
+// STOPWATCH
+let seconds = 0;
+let stopwatchInterval = null;
+
+function displayStopwatch() {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    document.getElementById("stopwatch").textContent =
+        [hours, minutes, secs]
+        .map(n => String(n).padStart(2, "0"))
+        .join(":");
+}
+
+function startWatch() {
+    if (stopwatchInterval !== null) return;
+
+    stopwatchInterval = setInterval(() => {
+        seconds++;
+        displayStopwatch();
+    }, 1000);
+}
+
+function pauseWatch() {
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
+}
+
+function resetWatch() {
+    pauseWatch();
+    seconds = 0;
+    displayStopwatch();
+}
+
+
+// ALARM
+let alarm = null;
+let lastAlarmMinute = "";
+
+function setAlarm() {
+    const value = document.getElementById("alarmTime").value;
+
+    if (!value) {
+        alert("Please select an alarm time.");
+        return;
+    }
+
+    alarm = value;
+    lastAlarmMinute = "";
+
+    document.getElementById("alarmStatus").textContent =
+        "Alarm set for " + alarm;
+}
+
+setInterval(() => {
+    if (!alarm) return;
+
+    const now = new Date();
+
+    const currentTime =
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+    const minuteKey = now.toDateString() + " " + currentTime;
+
+    if (currentTime === alarm && minuteKey !== lastAlarmMinute) {
+        lastAlarmMinute = minuteKey;
+        alert("⏰ FRANKLINE WATCH: Your alarm is ringing!");
+    }
+}, 1000);
+
+</script>
+
+</body>
+</html>
